@@ -12,11 +12,12 @@ function toIEEE(x) {
     }
     let sign = x < 0 ? "1" : "0";
     let n = Math.abs(x);
-    let bin = n.toString(2);
-    let power = bin.length - 1;
-    let fraction = bin.slice(1);
-    let exponent = (power + 127).toString(2).padStart(8, "0");
-    let mantissa = fraction.padEnd(23, "0");
+   let bin = n.toString(2);
+let parts = bin.split(".");
+let power = parts[0].length - 1;
+let fraction = parts[0].slice(1) + (parts[1] || "");
+let exponent = (power + 127).toString(2).padStart(8, "0");
+let mantissa = fraction.padEnd(23, "0").slice(0, 23);
     return { sign: sign, exponent: exponent, mantissa: mantissa, error: "" };
 }
 
