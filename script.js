@@ -19,3 +19,14 @@ function toIEEE(x) {
     let mantissa = fraction.padEnd(23, "0");
     return { sign: sign, exponent: exponent, mantissa: mantissa, error: "" };
 }
+function toIEEE754(x) {
+  // ... aap ka purana code ...
+}
+
+function splitFields(bits) {
+  return {
+    sign: bits.slice(0, 1),
+    exponent: bits.slice(1, 9),
+    mantissa: bits.slice(9, 32)
+  };
+}
