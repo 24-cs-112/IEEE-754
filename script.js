@@ -30,9 +30,10 @@ function toIEEE(x) {
 function convertNumber() {
     let input = document.getElementById("decimalInput").value;
     let result = toIEEE(input);
+    document.getElementById("errorMsg").innerText = "";
 
     if (result.error) {
-        alert(result.error);
+        document.getElementById("errorMsg").innerText = result.error;
         return;
     }
 
